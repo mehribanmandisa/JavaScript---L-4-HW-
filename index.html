@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Objects in JavaScript - Interactive Demo with History</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background: #f8f9fa;
+    }
+    h2 {
+      color: #333;
+    }
+    .card {
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    input, button {
+      padding: 8px;
+      margin: 5px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background: #007BFF;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    .result {
+      margin-top: 10px;
+      font-weight: bold;
+      color: #222;
+    }
+    .history {
+      margin-top: 15px;
+      padding: 10px;
+      background: #f1f1f1;
+      border-radius: 8px;
+      font-size: 14px;
+      color: #444;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+    .history-entry {
+      margin-bottom: 8px;
+      border-bottom: 1px dashed #bbb;
+      padding-bottom: 5px;
+    }
+  </style>
+</head>
+<body>
+  <h2>JavaScript Objects, Functions & Trigonometry</h2>
+
+  <!-- Sum of Numbers -->
+  <div class="card">
+    <h3>Sum of Numbers</h3>
+    <p>Enter numbers separated by commas:</p>
+    <input type="text" id="numbersInput" placeholder="e.g. 10, 20, 30">
+    <br>
+    <button onclick="calculateSum()">Calculate Sum</button>
+    <div class="result" id="sumResult"></div>
+    <div class="history" id="sumHistory"><b>History:</b></div>
+  </div>
+
+  <!-- Trigonometric Values -->
+  <div class="card">
+    <h3>Trigonometric Values</h3>
+    <p>Enter an angle in degrees:</p>
+    <input type="number" id="angleInput" placeholder="e.g. 45">
+    <br>
+    <button onclick="calculateTrig()">Show Values</button>
+    <div class="result" id="trigResult"></div>
+    <div class="history" id="trigHistory"><b>History:</b></div>
+  </div>
+
+  <script>
+    // ✅ Step 1: Create Object
+    const MathHelper = {
+      sum: function(...args) {
+        return args.reduce((total, num) => total + num, 0);
+      },
+      toRadians: function(degrees) {
+        return degrees * (Math.PI / 180);
+      },
+      trigValues: function(degrees) {
+        let rad = this.toRadians(degrees);
+        return {
+          sin: Math.sin(rad).toFixed(4),
+          cos: Math.cos(rad).toFixed(4),
+          tan: Math.tan(rad).toFixed(4)
+        };
+      }
+    };
+
+    // ✅ Step 2: Functions for user interaction
+    function calculateSum() {
+      const input = document.getElementById("numbersInput").value;
+      const numbers = input.split(",").map(num => parseFloat(num.trim())).filter(n => !isNaN(n));
+      if (numbers.length === 0) {
+        document.getElementById("sumResult").innerHTML = "⚠ Please enter valid numbers.";
+        return;
+      }
+      const result = MathHelper.sum(...numbers);
+      document.getElementById("sumResult").innerHTML = `Sum = ${result}`;
+
+      // Save history
+      const historyDiv = document.getElementById("sumHistory");
+      const entry = document.createElement("div");
+      entry.className = "history-entry";
+      entry.innerHTML = `Input: [${numbers.join(", ")}] → Sum = <b>${result}</b>`;
+      historyDiv.appendChild(entry);
+    }
+
+    function calculateTrig() {
+      const angle = parseFloat(document.getElementById("angleInput").value);
+      if (isNaN(angle)) {
+        document.getElementById("trigResult").innerHTML = "⚠ Please enter a valid angle.";
+        return;
+      }
+      const values = MathHelper.trigValues(angle);
+      document.getElementById("trigResult").innerHTML =
+        `For ${angle}°:<br>
+         sin = ${values.sin}, cos = ${values.cos}, tan = ${values.tan}`;
+
+      // Save history
+      const historyDiv = document.getElementById("trigHistory");
+      const entry = document.createElement("div");
+      entry.className = "history-entry";
+      entry.innerHTML =
+        `Angle: ${angle}° → 
+         sin = ${values.sin}, cos = ${values.cos}, tan = ${values.tan}`;
+      historyDiv.appendChild(entry);
+    }
+  </script>
+</body>
+</html>
